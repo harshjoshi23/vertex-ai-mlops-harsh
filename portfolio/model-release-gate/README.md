@@ -62,3 +62,15 @@ The response must contain exactly one matching evaluation in its
 `modelEvaluations` array. Repeat for the baseline with its own manifest values.
 Pass the resulting files to `check.py`. The workflow runs offline against saved
 responses. Live export and deployment validation are follow-up work.
+
+## Verify release evidence offline
+
+Run `python3 evidence_demo.py` from this directory. The demo builds and verifies
+bundles containing synthetic reports, model bytes, the policy decision, and
+SHA-256 hashes. It exercises an eligible release (0), a policy block (1), and
+rejection after the model bytes change (2). CI includes these outcomes in the
+job summary.
+
+The manifest is unsigned. Verification detects changes relative to the manifest
+and recomputes the policy decision. Use a trusted manifest for integrity checks.
+The registration preview is a dry run and makes no Google Cloud calls.
