@@ -22,3 +22,14 @@ jobs:
         run: python3 -m unittest discover -s portfolio/model-release-gate -v
       - name: Verify offline promotion demo
         run: python3 portfolio/model-release-gate/demo.py
+      - name: Verify the synthetic release scenarios
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 portfolio/model-release-gate/evidence_demo.py | tee release-results.jsonl
+          {
+            echo '### Synthetic release evidence'
+            echo '```json'
+            cat release-results.jsonl
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
